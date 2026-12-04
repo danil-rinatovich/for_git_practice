@@ -1,25 +1,38 @@
 import re
 
 
-ads_b = input()
-letters = re.search(r'[a-zA-Z]', ads_b)
-digits = re.search(r'[0-9]', ads_b)
-no_symbol = re.search(r'[^a-zA-Z0-9]', ads_b)
-lst = []
-for i in range(0, 10):
-    lst.append(i)
-d = digits.group()
+# pattern = re.findall(r"M\d+", input())
+# match = [re.findall(r'\d+', i) for i in pattern]
+# lst = [int(j) for i in match for j in i]
+# res = []
+#
+# for i in lst:
+#     if 0 < i < 111:
+#         res.append(i)
+#
+# if pattern and res:
+#     print(len(res))
+# else:
+#     print(0)
+
+import re
 
 
-if no_symbol:
-    print('INVALID')
-    print(no_symbol.group())
-    print(no_symbol.start())
-elif d[0] in lst:
-    print('INVALID')
-    print('Starts with digit')
-elif letters and digits:
-    print('VALID')
+match = re.search(r'f[0-9]{1,3}[vr]', input())
+
+if match:
+    print(f'{match.group()} {match.start()} {len(match.group())}')
+else:
+    print('NO')
+
+
+
+
+
+
+
+
+
 
 
 
