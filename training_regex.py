@@ -15,15 +15,23 @@ import re
 # else:
 #     print(0)
 
-import re
+# text = input()
+# match = re.search(r'.*Z', text)
+#
+# if match:
+#     z = match.group().rfind('Z')
+#     print(len(text) - z)
+# else:
+#     print('FAIL')
 
 
-match = re.search(r'f[0-9]{1,3}[vr]', input())
+match = re.search(r'\[[^\]]+\]\{[^\}]+\}', input())
 
 if match:
-    print(f'{match.group()} {match.start()} {len(match.group())}')
+    print(*match.group()[1:-1].split(']{'), sep='\n')
 else:
     print('NO')
+
 
 
 
