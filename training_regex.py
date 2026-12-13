@@ -24,11 +24,18 @@ import re
 # else:
 #     print('FAIL')
 
+import re
 
-match = re.search(r'\[[^\]]+\]\{[^\}]+\}', input())
+
+match = re.search(r'[А-ЯЁ]{2}\.\d{2}(/А|/Б)?', input())
 
 if match:
-    print(*match.group()[1:-1].split(']{'), sep='\n')
+    print(match.group())
+    print(match.start())
+    print(match.end())
+    print('YES' if '/А' in match.group() or '/Б' in match.group() else 'NO')
+    print(len(match.group()))
+
 else:
     print('NO')
 
